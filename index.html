@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Папа, с днём рождения</title>
+<style>
+:root{--bg:#fbfbfd;--card:#fff;--text:#1d1d1f;--sub:#6e6e73;--blue:#0071e3;--line:#d2d2d7}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--sub:#a1a1a6;--blue:#2997ff;--line:#38383a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+section{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:max(48px,env(safe-area-inset-top)) 24px max(48px,env(safe-area-inset-bottom))}
+.eyebrow{font-size:1.1rem;font-weight:600;color:var(--sub);margin:0 0 12px}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.04em;line-height:1.05}
+h1{font-size:clamp(2.8rem,13vw,5.5rem)}
+h2{font-size:clamp(2.2rem,10vw,4rem)}
+.grad{background:linear-gradient(90deg,#ff375f,#ff9f0a 45%,#bf5af2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.15rem,4.5vw,1.5rem);color:var(--sub);max-width:22em;margin:18px 0 32px;line-height:1.4}
+.btn{font:inherit;font-size:1.1rem;background:var(--blue);color:#fff;border:0;border-radius:980px;padding:14px 30px;min-height:48px;cursor:pointer;transition:transform .2s,opacity .2s}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible,.tile:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.big{font-size:clamp(7rem,38vw,13rem);font-weight:700;letter-spacing:-.06em;line-height:.9;margin:0}
+[hidden]{display:none!important}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.panel{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.rings{width:min(260px,70vw);background:#000;border-radius:32px;padding:22px}
+.rings svg{display:block;width:100%;transform:rotate(-90deg)}
+.track{fill:none;stroke-width:17}
+.ring{fill:none;stroke-width:17;stroke-linecap:round;transition:stroke-dashoffset 1.3s cubic-bezier(.3,.8,.2,1)}
+.tiles{width:100%;display:flex;flex-direction:column;gap:12px}
+.tile{font:inherit;text-align:left;background:var(--card);color:var(--text);border:0;border-radius:22px;padding:20px 22px;cursor:pointer;box-shadow:0 0 0 1px var(--line) inset;transition:transform .2s}
+.tile:active{transform:scale(.98)}
+.tile b{display:flex;align-items:center;gap:10px;font-size:1.35rem;letter-spacing:-.02em}
+.dot{width:12px;height:12px;border-radius:50%}
+.tile span{display:block;max-height:0;opacity:0;overflow:hidden;color:var(--sub);font-size:1.1rem;line-height:1.4;transition:max-height .6s,opacity .6s,margin .6s}
+.tile.open span{max-height:6em;opacity:1;margin-top:10px}
+.count{color:var(--sub);margin:0;font-size:1rem}
+.sign{margin-top:36px;font-weight:600}
+.notif{font:inherit;display:flex;gap:12px;align-items:center;text-align:left;width:100%;max-width:420px;margin-top:20px;padding:14px 16px;border:0;border-radius:22px;cursor:pointer;color:var(--text);background:var(--card);box-shadow:0 10px 40px #0003,0 0 0 1px var(--line) inset;animation:drop .8s cubic-bezier(.2,1.2,.3,1) both .3s}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) scale(.95)}}
+.notif:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.app{font-style:normal;font-size:1.6rem;width:46px;height:46px;border-radius:11px;background:linear-gradient(#4aa8ff,#0a6cf0);display:grid;place-items:center;flex:none}
+.nt{display:flex;flex-direction:column;min-width:0}
+.nt small{display:flex;justify-content:space-between;color:var(--sub);font-size:.75rem;letter-spacing:.04em}
+.nt em{font-style:normal;letter-spacing:0}
+.nt b{font-size:1.05rem}
+.nt span{color:var(--sub);font-size:1rem;line-height:1.3}
+#s4{justify-content:flex-start}
+.mail{width:100%;max-width:560px;text-align:left;background:var(--card);border-radius:24px;padding:26px 24px;box-shadow:0 0 0 1px var(--line) inset}
+.mail header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.row{margin:0 0 4px;font-size:1rem}.row span{color:var(--sub);margin-right:6px}
+.mail h3{font-size:1.5rem;letter-spacing:-.03em;margin:12px 0 2px}
+.mail .date{color:var(--sub);font-size:.9rem;margin:0}
+.body{padding-top:18px;font-size:1.15rem;line-height:1.55}
+.body p{margin:0 0 1em}
+@media (prefers-reduced-motion:no-preference){.body p{opacity:0;animation:rise .9s both}}
+.body p:nth-child(1){animation-delay:.3s}.body p:nth-child(2){animation-delay:1.1s}.body p:nth-child(3){animation-delay:2s}.body p:nth-child(4){animation-delay:2.9s}.body p:nth-child(5){animation-delay:3.8s}
+.mail .sign{margin:1.4em 0 0}
+
+:root{--glass:rgba(255,255,255,.38);--edge:rgba(255,255,255,.65);--hi:rgba(255,255,255,.9)}
+@media (prefers-color-scheme:dark){:root{--glass:rgba(255,255,255,.09);--edge:rgba(255,255,255,.22);--hi:rgba(255,255,255,.45)}}
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;animation:float 14s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:55vmax;height:55vmax;left:-15vmax;top:-10vmax;background:#ff6b8b}
+.blobs i:nth-child(2){width:50vmax;height:50vmax;right:-15vmax;top:25vh;background:#6fa8ff;animation-delay:-5s}
+.blobs i:nth-child(3){width:45vmax;height:45vmax;left:10vw;bottom:-18vmax;background:#ffc15e;animation-delay:-9s}
+@keyframes float{to{transform:translate(8vmax,-6vmax) scale(1.12)}}
+.tile,.notif,.mail{position:relative;overflow:hidden;background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--edge),0 12px 40px rgba(20,20,60,.18)}
+.tile::before,.notif::before,.mail::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.25));opacity:.55;pointer-events:none}
+.tile>*,.notif>*,.mail>*{position:relative}
+.mail header{border-color:var(--edge)}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 24px rgba(0,113,227,.35)}
+.rings{box-shadow:0 20px 50px rgba(20,20,60,.3),inset 0 1px 0 rgba(255,255,255,.25)}
+.lead,.count,.eyebrow,.nt span,.mail .date,.row span{color:var(--sub)}
+.live{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:420px;margin:0 0 22px}
+.live div{background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 10px 30px rgba(20,20,60,.15);border-radius:22px;padding:14px 10px}
+.live b{display:block;font-size:clamp(1.7rem,8vw,2.4rem);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.live small{color:var(--sub);font-size:.95rem}
+.facts{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px;margin-bottom:26px}
+.fact{font:inherit;text-align:left;color:var(--text);cursor:pointer;border-radius:22px;padding:16px 20px;background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 10px 30px rgba(20,20,60,.15)}
+.fact:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.fact b{font-size:1.25rem;letter-spacing:-.02em}
+.fact span{display:block;max-height:0;opacity:0;overflow:hidden;color:var(--sub);line-height:1.4;transition:max-height .5s,opacity .5s,margin .5s}
+.fact.open span{max-height:6em;opacity:1;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<section id="s1">
+  <p class="eyebrow">29 ноября</p>
+  <h1>Папа,<br><span class="grad">с днём рождения.</span></h1>
+  <p class="lead">Тебе сегодня 53. Мы приготовили три пожелания.</p>
+  <button class="btn" id="open">Открыть</button>
+</section>
+
+<section id="sd" hidden>
+  <p class="eyebrow">29.11.1973</p>
+  <h2 id="dow">Ты родился в четверг.</h2>
+  <p class="lead">С тех пор прошло:</p>
+  <div class="live" role="timer" aria-live="off">
+    <div><b id="cd">0</b><small>дней</small></div>
+    <div><b id="ch">0</b><small>часов</small></div>
+    <div><b id="cm">0</b><small>минут</small></div>
+    <div><b id="cs">0</b><small>секунд</small></div>
+  </div>
+  <div class="facts">
+    <button class="fact"><b>♐ Стрелец</b><span>Знак, который любит дорогу и открытия.</span></button>
+    <button class="fact"><b>🐂 Год Быка</b><span>1973-й по восточному календарю. Бык славится надёжностью и упорством.</span></button>
+  </div>
+  <button class="btn" id="next">Дальше</button>
+</section>
+
+<section id="s2" hidden>
+  <div class="panel">
+    <div class="rings" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <circle class="track" cx="100" cy="100" r="86" stroke="#fa114f33"/>
+        <circle class="track" cx="100" cy="100" r="64" stroke="#92e82a33"/>
+        <circle class="track" cx="100" cy="100" r="42" stroke="#1eeaef33"/>
+        <circle class="ring" id="r0" cx="100" cy="100" r="86" stroke="#fa114f"/>
+        <circle class="ring" id="r1" cx="100" cy="100" r="64" stroke="#92e82a"/>
+        <circle class="ring" id="r2" cx="100" cy="100" r="42" stroke="#1eeaef"/>
+      </svg>
+    </div>
+    <h2>Замкни кольца.</h2>
+    <p class="count" id="count">Нажимай на пожелания: 0 из 3</p>
+    <div class="tiles">
+      <button class="tile"><b><i class="dot" style="background:#fa114f"></i>Здоровья</b><span>Чтобы сил хватало на всё, что ты задумал, и ещё немного оставалось.</span></button>
+      <button class="tile"><b><i class="dot" style="background:#92e82a"></i>Спокойствия</b><span>Чтобы рядом были надёжные люди, а работа не отнимала главное.</span></button>
+      <button class="tile"><b><i class="dot" style="background:#1eeaef"></i>Лёгкой дороги</b><span>Куда бы она ни вела. Мы будем рады, когда она приведёт к нам.</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="s3" hidden>
+  <p class="eyebrow">Все кольца замкнуты</p>
+  <button class="notif" id="notif" aria-label="Открыть письмо">
+    <i class="app">✉️</i>
+    <span class="nt"><small>ПОЧТА<em>сейчас</em></small><b>Тихон</b><span>С днём рождения, папа. Тебе письмо.</span></span>
+  </button>
+</section>
+
+<section id="s4" hidden>
+  <article class="mail">
+    <header>
+      <p class="row"><span>От:</span> Тихон</p>
+      <p class="row"><span>Кому:</span> Папа</p>
+      <h3>С днём рождения, папа!</h3>
+      <p class="date">29 ноября 2026</p>
+    </header>
+    <div class="body">
+      <p>Папа, поздравляю тебя с днём рождения!</p>
+      <p>53 — хороший возраст. Ты уже многое сделал, и впереди ещё много всего. Спасибо тебе за всё, чему ты меня научил, и просто за то, что ты у меня есть.</p>
+      <p>Желаю тебе крепкого здоровья, спокойствия и лёгкой дороги во всех делах. Пусть всё, что ты задумал, получается.</p>
+      <p>Ты сейчас далеко, и без тебя дома тихо. Мы очень по тебе скучаем. Береги себя, мы будем ждать твоего возвращения.</p>
+      <p class="sign">Обнимаю тебя крепко,<br><b>Тихон</b></p>
+    </div>
+  </article>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const C=[86,64,42].map(r=>2*Math.PI*r);
+C.forEach((c,i)=>{const r=$('r'+i);r.style.strokeDasharray=c;r.style.strokeDashoffset=c});
+function go(el){el.hidden=false;el.classList.add('rise');setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),50)}
+$('open').onclick=()=>go($('sd'));
+$('next').onclick=()=>go($('s2'));
+const B=new Date(1973,10,29,0,0,0);
+$('dow').textContent='Ты родился в '+({'понедельник':'понедельник','вторник':'вторник','среда':'среду','четверг':'четверг','пятница':'пятницу','суббота':'субботу','воскресенье':'воскресенье'}[B.toLocaleDateString('ru-RU',{weekday:'long'})])+'.';
+const f=n=>Math.floor(n).toLocaleString('ru-RU');
+function tick(){const t=Date.now()-B.getTime();
+ $('cd').textContent=f(t/864e5);$('ch').textContent=f(t/36e5);$('cm').textContent=f(t/6e4);$('cs').textContent=f(t/1e3)}
+tick();setInterval(tick,1000);
+document.querySelectorAll('.fact').forEach(x=>x.onclick=()=>x.classList.toggle('open'));
+const done=new Set();
+document.querySelectorAll('.tile').forEach((t,i)=>t.onclick=()=>{
+  t.classList.toggle('open');
+  if(done.has(i))return;
+  done.add(i);$('r'+i).style.strokeDashoffset=0;
+  $('count').textContent='Нажимай на пожелания: '+done.size+' из 3';
+  if(done.size===3){$('count').textContent='Готово.';setTimeout(()=>go($('s3')),1800)}
+});
+$('notif').onclick=()=>{$('notif').style.display='none';go($('s4'))};
+</script>
+</body>
+</html>
